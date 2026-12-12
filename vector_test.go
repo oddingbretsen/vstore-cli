@@ -33,6 +33,12 @@ func TestCosineZeroVector(t *testing.T) {
 	}
 }
 
+func TestCosineDimensionMismatch(t *testing.T) {
+	if _, err := cosine([]float64{1, 0}, []float64{1}); err == nil {
+		t.Fatal("dimension mismatch should fail")
+	}
+}
+
 func TestParseVectorJSON(t *testing.T) {
 	vec, err := parseVectorJSON([]byte("[1, 2.5]"))
 	if err != nil {
